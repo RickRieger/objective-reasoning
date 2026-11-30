@@ -2,65 +2,43 @@
 // │ Your code here! │	
 // └─────────────────┘
 
-
-function isAdmin(object){
-    
-       if (object.userRole === 'ADMIN'){
-            return true
-        }
-        else{
-            return false
-    } 
+// The comparison is already true or false, so return it directly.
+function isAdmin(user) {
+  return user.userRole === 'ADMIN';
 }
 
-
-
-function getEmail(object){
-    let email = ''
-    email += object.firstName.toLowerCase()
-    email +='.'
-    email += object.lastName.toLowerCase()
-    email += '@codeimmersives.com'
-    return email
+function getEmail(user) {
+  return `${user.firstName.toLowerCase()}.${user.lastName.toLowerCase()}@codeimmersives.com`;
 }
 
-function getPlaylistLength(playList){
-    let playListLength = 0
-    
-    playListLength += playList.songs.length
-    
-    return playListLength
+// The songs are an array, so its length is the number of songs.
+function getPlaylistLength(playlist) {
+  return playlist.songs.length;
 }
 
-function getHardestHomework(arrayOfHomeworkAssignments){
-        if (arrayOfHomeworkAssignments.length === 0){
-            return ''
-        }
-        // start with the first homework as the hardest so far
-        let nameOfAssignment = arrayOfHomeworkAssignments[0].name
-        let minScore = arrayOfHomeworkAssignments[0].averageScore
-        for (const assignment of arrayOfHomeworkAssignments){
-
-          // strictly lower: on a tie, the first one listed stays the answer
-          if(assignment.averageScore < minScore){
-            nameOfAssignment = assignment.name
-            minScore = assignment.averageScore
-          }
-        }
-        return nameOfAssignment
-      }
-
-
-
-  
-  const createPhonebook = (keys, values) => {   
-    let phoneBook = {};
-
-    for (let i = 0; i < keys.length; i++){       
-        phoneBook[keys[i]] = values[i];
+function getHardestHomework(homeworks) {
+  if (homeworks.length === 0) {
+    return '';
+  }
+  // start with the first homework as the hardest so far
+  let hardest = homeworks[0];
+  for (const homework of homeworks) {
+    // strictly lower: on a tie, the first one listed stays the answer
+    if (homework.averageScore < hardest.averageScore) {
+      hardest = homework;
     }
-    return phoneBook
+  }
+  return hardest.name;
 }
+
+// names[i] goes with numbers[i]; bracket notation uses each name as a key.
+const createPhonebook = (names, numbers) => {
+  const phonebook = {};
+  for (let i = 0; i < names.length; i++) {
+    phonebook[names[i]] = numbers[i];
+  }
+  return phonebook;
+};
 
 
 // ┌─────────────────────────────────────┐
