@@ -33,14 +33,16 @@ function getPlaylistLength(playList){
 }
 
 function getHardestHomework(arrayOfHomeworkAssignments){
-        if (arrayOfHomeworkAssignments[0] === undefined){
+        if (arrayOfHomeworkAssignments.length === 0){
             return ''
         }
-        let nameOfAssignment = ''
+        // start with the first homework as the hardest so far
+        let nameOfAssignment = arrayOfHomeworkAssignments[0].name
         let minScore = arrayOfHomeworkAssignments[0].averageScore
         for (const assignment of arrayOfHomeworkAssignments){
-      
-          if(assignment.averageScore <= minScore){
+
+          // strictly lower: on a tie, the first one listed stays the answer
+          if(assignment.averageScore < minScore){
             nameOfAssignment = assignment.name
             minScore = assignment.averageScore
           }
